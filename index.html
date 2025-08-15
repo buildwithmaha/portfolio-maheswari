@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maheswari • UI/UX Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0b1220;
+  --text:#e6eefc;
+  --muted:#94a3b8;
+  --brand:#60a5fa;
+  --accent:#22d3ee;
+  --highlight:#7c3aed;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0; padding:0; height:100%; font-family:'Poppins',sans-serif; color:var(--text); background:var(--bg);}
+body{display:flex; flex-direction:column; min-height:100vh;}
+
+header{
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  backdrop-filter:saturate(140%) blur(10px);
+  background:linear-gradient(180deg, rgba(15,23,42,.92) 0%, rgba(15,23,42,.65) 100%);
+  border-bottom:1px solid rgba(148,163,184,.12);
+}
+
+.nav{max-width:1080px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:10px;}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px;}
+.spacer{flex:1;}
+.tabs{display:flex; flex-wrap:wrap; gap:8px; position:relative;}
+.tab{
+  position:relative; border:none; background:transparent; color:var(--text); cursor:pointer;
+  padding:10px 14px; border-radius:12px; font-weight:600; font-size:.96rem; transition:0.3s;
+}
+.tab:hover{color:var(--accent);}
+.tab.active{color:#fff;}
+.tab.active::after{
+  content:''; position:absolute; left:12%; right:12%; bottom:-6px; height:3px; border-radius:999px;
+  background:linear-gradient(90deg,var(--brand),var(--highlight));
+}
+
+#hero{
+  height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 20px;
+}
+#hero h1{font-size:2.5rem; margin-bottom:16px; background:linear-gradient(90deg,var(--brand),var(--accent)); -webkit-background-clip:text; color:transparent;}
+#hero p{color:var(--muted); margin-bottom:24px;}
+.cta{
+  border:none; border-radius:999px; padding:12px 20px; font-weight:700; cursor:pointer; color:#0b1220;
+  background:linear-gradient(90deg,var(--brand),var(--accent)); transition:0.3s;
+}
+.cta:hover{opacity:0.85;}
+
+.container{max-width:900px; margin:0 auto; padding:100px 18px 40px; display:flex; flex-direction:column; justify-content:center; align-items:center; flex:1;}
+
+section{
+  display:none;
+  text-align:left;
+  width:100%;
+  padding:40px 30px;
+  margin:20px 0;
+  border-radius:25px;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: all 0.5s ease, transform 0.3s ease;
+}
+section.active{display:block; transform: translateY(0); opacity:1;}
+
+section h2{
+  font-size:2rem;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+section p{color:var(--text); line-height:1.7; font-size:1rem; margin-bottom:16px;}
+
+ul.chips{
+  list-style:none;
+  padding:0; margin:20px 0;
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+}
+ul.chips li{
+  padding:10px 18px;
+  font-size:0.95rem;
+  font-weight:600;
+  border-radius:999px;
+  color:#0b1220;
+  background: linear-gradient(90deg,var(--brand),var(--accent));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+ul.chips li:hover{
+  transform: scale(1.1);
+  box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+
+.project{
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius:20px;
+  margin-bottom:25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project:hover{
+  transform: translateY(-5px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.5);
+}
+
+footer{text-align:center; padding:28px 10px; color:var(--muted); font-size:.95rem;}
+a{color:var(--accent); text-decoration:none;}
+a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">Maheswari • UI/UX Designer</div>
+    <div class="spacer"></div>
+    <div class="tabs" id="tabs">
+      <button class="tab" data-target="about"><i class="fas fa-user"></i> About Me</button>
+      <button class="tab" data-target="education"><i class="fas fa-graduation-cap"></i> Education</button>
+      <button class="tab" data-target="skills"><i class="fas fa-tools"></i> Skills</button>
+      <button class="tab" data-target="tools"><i class="fas fa-wrench"></i> Tools</button>
+      <button class="tab" data-target="soft-skills"><i class="fas fa-comments"></i> Soft Skills</button>
+      <button class="tab" data-target="projects"><i class="fas fa-briefcase"></i> Projects</button>
+      <button class="tab" data-target="interests"><i class="fas fa-heart"></i> Interests</button>
+      <button class="tab" data-target="contact"><i class="fas fa-envelope"></i> Contact Me</button>
+    </div>
+  </div>
+</header>
+
+<div id="hero">
+  <h1>Hi there! I'm Maheswari – Welcome to my portfolio </h1>
+  <p>Explore my portfolio to see my core skills and the results I deliver.</p>
+  <button class="cta" id="startBtn">View My Work</button>
+</div>
+<main class="container">
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I'm a passionate UI/UX designer skilled in Figma, Adobe XD, and HTML/CSS. I deliver thoughtful designs focused on user experience and business impact, with strong problem-solving and collaboration skills.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <p>Bachelor of Computer Applications (BCA) — Manonmaniam Sundaranar University, 2025</p>
+    <p>Self-taught UI/UX skills through hands-on projects, websites, and online resources.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li>Wireframing</li>
+      <li>Prototyping</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>Git/GitHub</li>
+    </ul>
+  </section>
+
+  <section id="tools">
+    <h2>Tools</h2>
+    <ul class="chips">
+      <li>Figma</li>
+      <li>Adobe XD</li>
+      <li>Visual Studio Code</li>
+      <li>Gamma</li>
+      <li>Git/GitHub</li>
+    </ul>
+  </section>
+
+  <section id="soft-skills">
+    <h2>Soft Skills</h2>
+    <ul class="chips">
+      <li>Communication</li>
+      <li>Teamwork</li>
+      <li>Problem-solving</li>
+      <li>Punctuality</li>
+      <li>Quick Learner</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2><i class="fas fa-briefcase"></i> Projects</h2>
+
+    <div class="project">
+      <h3>Price Comparison Website</h3>
+      <p><strong>Description:</strong> This website enables users to compare prices of products from multiple online retailers in a single place. It provides an easy-to-navigate interface where users can quickly find the best deals without visiting each store individually. Filters and sorting options enhance user experience, making shopping efficient and cost-effective.</p>
+      <p><strong>Uses:</strong> Helps users save time and money by finding the best deals in one place.</p>
+      <p><strong>Gamma Link:</strong> <a href="https://gamma.app/docs/tjr3utu5nl1cybq#card-vuoyizduj5bxjaz" target="_blank" rel="noopener noreferrer">Price Comparison - A Smart Shopper’s Guide</a></p>
+    </div>
+
+    <div class="project">
+      <h3>Mock Interview Website</h3>
+      <p><strong>Description:</strong> An interactive platform designed to help job seekers practice interview questions with real scenarios and feedback. It boosts users’ confidence and communication skills to perform better in actual interviews.</p>
+      <p><strong>Uses:</strong> Prepares freshers and professionals to recognize strengths and improve performance before facing recruiters.</p>
+      <p><strong>GitHub Link:</strong> <a href="https://buildwithmaha.github.io/website1/" target="_blank" rel="noopener noreferrer">View Project on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>Interests</h2>
+    <p>Building web projects and improving UI/UX design skills.</p>
+     <p>Passionate about human-centered design to create impactful user experience.</p>
+     <p>Creating thoughtful content to complement visual design and UX.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:maheshwarisudalai1@gmail.com">maheshwarisudalai1@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/maheswari-s-" target="_blank" rel="noopener noreferrer">linkedin.com/in/maheswari-s-77426537a</a></p>
+  </section>
+</main>
+
+<footer>© 2025 Maheswari • Designed & Developed by Me</footer>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const sections = document.querySelectorAll('main section');
+const hero = document.getElementById('hero');
+const startBtn = document.getElementById('startBtn');
+
+// Show About section on Start button click
+startBtn.addEventListener('click', ()=> {
+  hero.style.display = 'none';
+  document.getElementById('about').classList.add('active');
+  tabs[0].classList.add('active');
+});
+
+// Tab switching
+tabs.forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    sections.forEach(s=>s.classList.remove('active'));
+    document.getElementById(tab.dataset.target).classList.add('active');
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>
